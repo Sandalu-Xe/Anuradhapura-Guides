@@ -1,6 +1,5 @@
 import { Inter } from "next/font/google";
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import { ScrollReveal } from "./_components/scroll-reveal";
 import { SiteFooter } from "./_components/site-footer";
 import { SiteHeader } from "./_components/site-header";
@@ -12,16 +11,12 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-export async function generateMetadata(): Promise<Metadata> {
-  const incoming = await headers();
-  const host =
-    incoming.get("x-forwarded-host") ??
-    incoming.get("host") ??
-    "localhost:3000";
-  const protocol =
-    incoming.get("x-forwarded-proto") ??
-    (host.startsWith("localhost") ? "http" : "https");
-  const base = new URL(`${protocol}://${host}`);
+export function generateMetadata(): Metadata {
+  // Use deployment configuration, never visitor-controlled host headers.
+  const base = new URL(process.env.SITE_URL ?? "https://anuradhapuraguide.com");
+  if (!["https:", "http:"].includes(base.protocol) || base.username || base.password) {
+    throw new Error("SITE_URL must be an HTTP(S) URL without credentials.");
+  }
   const title = "Anuradhapura Guidance | Private Heritage Tours in Sri Lanka";
   const description =
     "Private, English-speaking journeys through Anuradhapura's sacred city, Mihintale, and Wilpattu National Park.";

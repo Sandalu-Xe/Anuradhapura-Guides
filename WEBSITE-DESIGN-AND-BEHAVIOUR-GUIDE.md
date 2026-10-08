@@ -24,7 +24,6 @@ app/
   page.tsx                      Home page composition
   not-found.tsx                 Missing-route page
   booking-form.tsx              Client-side enquiry form and email draft
-  chatgpt-auth.ts               Environment-specific integration helper
   _components/
     site-header.tsx             Desktop navigation and mobile menu
     site-footer.tsx             Shared footer composition

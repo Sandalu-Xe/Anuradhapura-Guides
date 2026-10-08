@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Place } from "../_data/site";
+import { ResponsiveDescription } from "./responsive-description";
 
 export function PlaceCard({ place, index }: { place: Place; index: number }) {
   return (
@@ -27,7 +28,7 @@ export function PlaceCard({ place, index }: { place: Place; index: number }) {
         <h3>
           <a href={`/places/${place.slug}`}>{place.name}</a>
         </h3>
-        <p>{place.intro}</p>
+        <ResponsiveDescription text={place.intro} />
         <a className="arrow-link" href={`/places/${place.slug}`}>
           Discover this place
         </a>

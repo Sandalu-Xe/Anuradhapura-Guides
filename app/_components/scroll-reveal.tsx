@@ -138,7 +138,38 @@ export function ScrollReveal() {
       observer.observe(el);
     });
 
+    // Observe photographs separately; CSS activates this gentle motion only on phones.
+    const images = new Set<HTMLImageElement>();
+    const imageObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("is-image-visible", entry.isIntersecting);
+      });
+    }, { threshold: 0 });
+    const registerImages = () => {
+      images.forEach((image) => {
+        if (!image.isConnected) {
+          imageObserver.unobserve(image);
+          images.delete(image);
+        }
+      });
+      document.querySelectorAll<HTMLImageElement>("main img").forEach((image) => {
+        if (images.has(image) || image.closest("dialog")) return;
+        images.add(image);
+        image.classList.add("mobile-image-reveal");
+        const rect = image.getBoundingClientRect();
+        image.classList.toggle("is-image-visible", rect.top < window.innerHeight && rect.bottom > 0);
+        imageObserver.observe(image);
+      });
+    };
+    registerImages();
+    const imageChanges = new MutationObserver(registerImages);
+    const main = document.querySelector("main");
+    if (main) imageChanges.observe(main, { childList: true, subtree: true });
+
     return () => {
+      imageObserver.disconnect();
+      imageChanges.disconnect();
+      images.forEach((image) => image.classList.remove("mobile-image-reveal", "is-image-visible"));
       observer.disconnect();
       motionPreference.removeEventListener("change", syncMotionPreference);
       elements.forEach((el) => {

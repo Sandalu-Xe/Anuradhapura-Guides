@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { ResponsiveDescription } from "../_components/responsive-description";
 
 import {
   type Destination,
@@ -118,7 +119,7 @@ export function PackageExplorer() {
                         <span>Private tour</span>
                       </div>
                       <h3>{item.name}</h3>
-                      <p>{item.summary}</p>
+                      <ResponsiveDescription text={item.summary} />
                       <ul>
                         {item.includes.map((include) => {
                           const isExclusion = include.includes("NOT included");

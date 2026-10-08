@@ -34,3 +34,17 @@ test("unknown routes render a 404", async () => {
   });
   assert.equal(response.status, 404);
 });
+
+test("metadata ignores untrusted forwarded host headers", async () => {
+  const response = await fetch(new URL("/", baseUrl), {
+    headers: {
+      "x-forwarded-host": "untrusted.invalid",
+      "x-forwarded-proto": "https",
+    },
+    signal: AbortSignal.timeout(30000),
+  });
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.doesNotMatch(html, /https:\/\/untrusted\.invalid/);
+  assert.match(html, /property="og:image"/);
+});

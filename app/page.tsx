@@ -29,10 +29,13 @@ export default function HomePage() {
             </h1>
 
             <p className="hero-human-lead">
+              <span className="hero-desktop-description">
               Explore Sri Lanka&apos;s sacred first capital with an official
               local guide. I&apos;ll bring 2,500 years of history, Buddhism,
               culture, and living traditions to life—at a pace that feels
               entirely your own.
+              </span>
+              <span className="hero-mobile-description">Discover Anuradhapura with a local, English-speaking guide. Sacred places, personal stories, your own pace.</span>
             </p>
 
             <dl
