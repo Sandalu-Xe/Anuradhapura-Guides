@@ -52,6 +52,9 @@
   margin-bottom: 32px;
   animation: hero-fade-up 0.95s 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+.stay-hero-summary p {
+  margin: 0;
+}
 .stay-rating-badge {
   display: inline-flex;
   flex-direction: column;

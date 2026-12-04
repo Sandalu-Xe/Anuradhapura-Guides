@@ -377,7 +377,7 @@ export default function StayPage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Explore Room Amenities &amp; Guide at green-village-six.vercel.app
+              Explore Room Amenities &amp; Guide
               →
             </a>
           </div>

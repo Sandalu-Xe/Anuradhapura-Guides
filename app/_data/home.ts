@@ -42,7 +42,7 @@ export const sacredPlacesList = [
     story:
       "A sacred fig tree grown from a cutting of the original Bodhi tree in Bodh Gaya, India, under which the Buddha attained enlightenment. Planted in 288 BCE, it is considered the oldest documented tree in the world with a known planting date.",
     localNote:
-      "We arrive during the gentle morning puja, when the air is cool and fragrant with jasmine flower offerings.",
+      "I will explain the significance of the Bodhi tree and the living Buddhist traditions you can observe here.",
   },
   {
     number: "05",
@@ -88,7 +88,7 @@ export const destinationOverview = [
     alt: "Ruwanweliseya stupa in the Ancient City of Anuradhapura",
     href: "#sacred-itinerary",
     action: "Explore the Ancient City",
-    copy: "Walk through Sri Lanka's first great capital and discover sacred places that have welcomed pilgrims for more than two thousand years.",
+    copy: "Visit the sacred city with an official guide: the Bodhi tree, ancient stupas, temples, royal gardens, and monasteries, brought to life through history and local traditions.",
     highlights: [
       "Ruwanweliseya",
       "Isurumuniya",
@@ -132,16 +132,16 @@ export const guideHighlights = [
     copy: "Understand temple etiquette, the spiritual meaning of stupa circumambulation, and why thousands of local pilgrims still come in white every single day.",
   },
   {
-    title: "Kings, Queens & Chronicles",
-    copy: "Discover 1,300 years of royal chronicles (Mahavamsa), ancient engineering marvels, foreign trade connections, and battlefield legends.",
+    title: "History of the Ancient City",
+    copy: "Discover the stories behind Anuradhapura's sacred stupas, temples, royal gardens, and monastic communities with your official guide.",
   },
   {
-    title: "Art, Architecture & Symbolism",
-    copy: "Learn how to read moonstones (Sandakada Pahana), guard stones (Muragala), ancient water conduits, and intricate stone carvings.",
+    title: "Culture & Living Traditions",
+    copy: "Learn about Sri Lankan culture and the long-standing customs and traditional practices you can still see in the sacred city today.",
   },
   {
     title: "Thoughtfully Paced for You",
-    copy: "Private, comfortable travel scheduled around morning and evening light to avoid the midday heat on sacred barefoot stone terraces.",
+    copy: "Take time to understand each place, ask questions, and hear the stories behind the sacred city as you explore with your guide.",
   },
 ];
 

@@ -1,0 +1,61 @@
+/* One motion layer keeps shared controls consistent without changing their colours. */
+.desktop-nav a,
+.header-cta,
+.mobile-menu-panel,
+.mobile-menu-backdrop,
+.mobile-menu-button span,
+.button,
+.hero-text-link,
+.destination-card-body > a,
+.page-directory-card,
+.destination-filter-list button,
+.stay-carousel-arrow,
+.stay-carousel-dot {
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+.button:active, .header-cta:active { transform: translateY(1px); transition-duration: 160ms; }
+
+/* The title, sacred image and booking action never wait for an entrance. */
+.premium-home-hero h1,
+.premium-home-hero .eyebrow,
+.premium-home-hero .hero-actions,
+.premium-home-hero .hero-actions::after,
+.premium-home-hero .button::after { animation: none; }
+.premium-home-hero .hero-human-lead,
+.premium-home-hero .hero-journey-details,
+.premium-home-hero .hero-trust-line { animation: journey-settle 400ms ease-out both; }
+
+.js-ready .reveal-item {
+  --reveal-x: 0;
+  --reveal-y: 8px;
+  --reveal-rotate: 0deg;
+  transition-duration: 350ms;
+  transition-delay: 0s;
+}
+.js-ready main img.mobile-image-reveal { transition-duration: 350ms; translate: 0 8px; }
+.js-ready main img.mobile-image-reveal.is-image-visible { translate: none; }
+.editorial-place-card:hover { transform: none; box-shadow: none; }
+.editorial-place-card:hover .place-image-frame img { transform: none; }
+.destination-overview-card > img,
+.page-directory-image img { transition: transform 200ms ease; }
+.destination-overview-card:hover > img,
+.page-directory-card:hover img { transform: none; }
+.page-directory-card:hover { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .destination-overview-card:hover > img,
+  .destination-overview-card:focus-within > img,
+  .page-directory-card:hover img,
+  .page-directory-card:focus-visible img { transform: scale(1.02); }
+}
+@keyframes journey-settle {
+  from { opacity: .8; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js-ready main img.mobile-image-reveal { translate: none; opacity: 1; }
+  .destination-overview-card > img,
+  .page-directory-card img,
+  .button:active,
+  .header-cta:active { transform: none !important; }
+}

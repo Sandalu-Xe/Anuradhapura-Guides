@@ -6,6 +6,11 @@
 :where(main, section, article, aside, form, nav, .shell) {
   min-width: 0;
 }
+.shell > *,
+.stay-hero-grid > *,
+.stay-hero-actions > * {
+  min-width: 0;
+}
 :where(h1, h2, h3, p, a, dd) {
   overflow-wrap: anywhere;
 }
@@ -123,6 +128,7 @@
   }
   .site-brand {
     min-width: 0;
+    flex-shrink: 1;
   }
   .site-brand img {
     flex-shrink: 0;
@@ -166,6 +172,11 @@
     opacity: 1;
     width: 44px;
     height: 44px;
+  }
+  .stay-rating-badge small,
+  .stay-info-pill small {
+    font-size: 0.8125rem;
+    line-height: 1.5;
   }
   .stay-hero-badges-row > *,
   .stay-rating-badge,
@@ -298,6 +309,10 @@
   }
   .not-found h1 {
     font-size: clamp(40px, 12vw, 64px);
+  }
+  .footer-nav-link {
+    min-height: 44px;
+    font-size: 0.9375rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

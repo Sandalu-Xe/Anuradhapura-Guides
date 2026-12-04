@@ -6,17 +6,37 @@ import styles from "./hero-photo.module.css";
 
 export function HeroPhoto() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
   const previousOverflow = useRef("");
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  function closePhoto() {
+    const element = dialog.current;
+    if (!element?.open || closeTimer.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      element.close();
+      return;
+    }
+    element.dataset.closing = "true";
+    closeTimer.current = setTimeout(() => {
+      element.close();
+      delete element.dataset.closing;
+      closeTimer.current = null;
+    }, 200);
+  }
 
   function openPhoto() {
     previousOverflow.current = document.body.style.overflow;
     dialog.current?.showModal();
+    closeButton.current?.focus();
     document.body.style.overflow = "hidden";
   }
 
   useEffect(() => {
     const element = dialog.current;
     return () => {
+      if (closeTimer.current) clearTimeout(closeTimer.current);
       if (element?.open)
         document.body.style.overflow = previousOverflow.current;
     };
@@ -25,6 +45,7 @@ export function HeroPhoto() {
   return (
     <>
       <button
+        ref={trigger}
         className={styles.preview}
         onClick={openPhoto}
         aria-label="Enlarge photo of Ruwanweli Maha Seya"
@@ -47,20 +68,26 @@ export function HeroPhoto() {
         ref={dialog}
         className={styles.dialog}
         aria-label="Ruwanweli Maha Seya photo"
+        onCancel={(event) => {
+          event.preventDefault();
+          closePhoto();
+        }}
         onClose={() => {
           document.body.style.overflow = previousOverflow.current;
+          trigger.current?.focus({ preventScroll: true });
         }}
       >
         <button
           className={styles.backdropClose}
           tabIndex={-1}
           aria-label="Close photo backdrop"
-          onClick={() => dialog.current?.close()}
+          onClick={closePhoto}
         />
         <div className={styles.content}>
           <button
+            ref={closeButton}
             className={styles.close}
-            onClick={() => dialog.current?.close()}
+            onClick={closePhoto}
             aria-label="Close photo"
           >
             ×

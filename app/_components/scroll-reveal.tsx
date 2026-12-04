@@ -54,7 +54,6 @@ export function ScrollReveal() {
       ".listing-intro",
       ".story-grid",
       ".itinerary-cta-banner",
-      ".premium-hero-visual",
       ".experience-collage-card",
       ".destination-overview-card",
       ".cta-strip-inner",
@@ -116,11 +115,7 @@ export function ScrollReveal() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-revealed");
-          } else if (!entry.target.contains(document.activeElement)) {
-            const element = entry.target as HTMLElement;
-            // Reset only outside the viewport, ready for either scroll direction.
-            element.style.setProperty("--reveal-y", entry.boundingClientRect.bottom <= 0 ? "-24px" : "24px");
-            element.classList.remove("is-revealed");
+            observer.unobserve(entry.target);
           }
         });
       },
@@ -138,11 +133,14 @@ export function ScrollReveal() {
       observer.observe(el);
     });
 
-    // Observe photographs separately; CSS activates this gentle motion only on phones.
+    // Avoid double animation inside revealed cards, and keep the hero immediate.
     const images = new Set<HTMLImageElement>();
     const imageObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        entry.target.classList.toggle("is-image-visible", entry.isIntersecting);
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-image-visible");
+          imageObserver.unobserve(entry.target);
+        }
       });
     }, { threshold: 0 });
     const registerImages = () => {
@@ -153,7 +151,7 @@ export function ScrollReveal() {
         }
       });
       document.querySelectorAll<HTMLImageElement>("main img").forEach((image) => {
-        if (images.has(image) || image.closest("dialog")) return;
+        if (images.has(image) || image.closest("dialog, .home-hero, .reveal-item")) return;
         images.add(image);
         image.classList.add("mobile-image-reveal");
         const rect = image.getBoundingClientRect();

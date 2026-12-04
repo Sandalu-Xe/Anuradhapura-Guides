@@ -102,6 +102,9 @@
 
 @media (max-width: 620px) {
   .button,
+  .stay-banner-link,
+  .footer-callout a,
+  .cta-strip a,
   .tour-overview-intro a,
   .hero-text-link,
   .arrow-link,
@@ -109,6 +112,10 @@
   .explorer-package-foot > a,
   .back-link {
     max-width: 100%;
+    min-height: 44px;
+    height: auto;
+    padding-block: 12px;
+    white-space: normal;
   }
   .tour-overview-intro a,
   .arrow-link {

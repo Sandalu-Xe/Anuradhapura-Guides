@@ -954,19 +954,24 @@
   }
 
   .stay-hero-grid {
-    gap: 34px;
-    padding-block: 50px 60px;
+    gap: 28px;
+    padding-block: 36px 12px;
   }
   .stay-hero-main-title {
-    font-size: clamp(42px, 12vw, 54px);
+    font-size: clamp(2.25rem, 9vw, 3.375rem);
+    line-height: 1.08;
   }
   .stay-hero-summary {
-    font-size: 16px;
+    font-size: 1rem;
+    line-height: 1.65;
+    text-align: left;
   }
   .stay-hero-badges-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    align-items: stretch;
     gap: 10px;
+    margin-bottom: 24px;
   }
   .stay-rating-badge,
   .stay-info-pill {
@@ -979,28 +984,74 @@
   .stay-hero-actions {
     align-items: stretch;
     flex-direction: column;
-    gap: 9px;
+    gap: 12px;
   }
   .stay-hero-actions .button {
     width: 100%;
     min-height: 50px;
+    font-size: 0.9375rem;
   }
   .stay-hero-main-frame {
-    aspect-ratio: 4 / 3;
+    /* Reserve the photo area, then let the caption and controls grow with text. */
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    padding-top: 75%;
+    aspect-ratio: auto;
     border-radius: 22px;
   }
+  .stay-hero-slide {
+    bottom: auto;
+    aspect-ratio: 4 / 3;
+  }
   .stay-slide-info-pill {
-    right: 12px;
-    bottom: 12px;
-    left: 12px;
+    position: relative;
+    inset: auto;
     max-width: none;
-    border-radius: 14px;
+    padding: 18px 18px 4px;
+    border-radius: 0;
+    background: transparent;
+    backdrop-filter: none;
   }
   .stay-slide-pill-badge {
-    font-size: 12px;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    white-space: normal;
+    overflow: visible;
   }
   .stay-nav-arrow {
-    top: 46%;
+    top: 37.5cqw;
+  }
+  .stay-dots-indicator {
+    position: relative;
+    inset: auto;
+    align-self: center;
+    gap: 4px;
+    margin: 8px 12px 12px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .stay-dot-btn,
+  .stay-dot-btn.is-active {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: transparent;
+  }
+  .stay-dot-btn::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #ffffff80;
+    transition: width 0.25s ease, background 0.25s ease;
+  }
+  .stay-dot-btn.is-active::after {
+    width: 22px;
+    background: var(--gold);
   }
   .stay-hero-thumb-row {
     display: none;
@@ -1171,7 +1222,7 @@
     font-size: 42px;
   }
   .stay-hero-main-title {
-    font-size: 40px;
+    font-size: 2.25rem;
   }
   .premium-home-hero .hero-actions {
     flex-direction: column;
@@ -1180,7 +1231,6 @@
   .premium-home-hero .hero-text-link {
     width: 100%;
   }
-  .stay-hero-badges-row,
   .stay-room-grid {
     grid-template-columns: 1fr;
   }

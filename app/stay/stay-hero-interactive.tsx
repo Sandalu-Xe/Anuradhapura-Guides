@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { ResponsiveDescription } from "../_components/responsive-description";
 import { greenVillageHomestay } from "../_data/site";
 
 import { HERO_SLIDES } from "../_data/stay-gallery";
@@ -41,13 +42,12 @@ export function StayHeroInteractive() {
             Stay with your guide at <em>Green Village.</em>
           </h1>
 
-          <p className="stay-hero-summary">
-            When visiting Anuradhapura, stay directly at our peaceful family
-            homestay in <strong>Thalawa</strong>. Hosted by licensed guide and
-            English teacher <strong>Gunarathna</strong>, you&apos;ll enjoy
-            comfortable air-conditioned rooms, delicious home-cooked meals, and
-            unhurried sacred city journeys.
-          </p>
+          <div className="stay-hero-summary">
+            <ResponsiveDescription
+              shortText="A peaceful stay with your local guide. Air-conditioned rooms, home-cooked meals, and the sacred city close by."
+              text="When visiting Anuradhapura, stay directly at our peaceful family homestay in Thalawa. Hosted by licensed guide and English teacher Gunarathna, you'll enjoy comfortable air-conditioned rooms, delicious home-cooked meals, and unhurried sacred city journeys."
+            />
+          </div>
 
           <div className="stay-hero-badges-row">
             <div className="stay-rating-badge">
@@ -92,7 +92,7 @@ export function StayHeroInteractive() {
         </div>
 
         {/* Right Column: Interactive Animated Photo Showcase */}
-        <div className="stay-hero-visual-col">
+        <div className="stay-hero-visual-col" role="region" aria-label="Green Village photos" aria-roledescription="carousel">
           <div className="stay-hero-main-frame">
             {HERO_SLIDES.map((slide, index) => (
               <div
@@ -105,14 +105,14 @@ export function StayHeroInteractive() {
                   alt={slide.alt}
                   fill
                   priority={index === 0}
-                  sizes="(max-width: 900px) 100vw, 50vw"
+                  sizes="(max-width: 860px) calc(100vw - 32px), (max-width: 1050px) calc(100vw - 48px), 620px"
                   className="stay-hero-img"
                 />
               </div>
             ))}
 
             {/* Slide Context Pill Overlay */}
-            <div className="stay-slide-info-pill">
+            <div className="stay-slide-info-pill" aria-live="polite" aria-atomic="true">
               <span className="stay-slide-pill-tag">{activeSlide.tag}</span>
               <span className="stay-slide-pill-badge">{activeSlide.badge}</span>
             </div>
@@ -144,19 +144,19 @@ export function StayHeroInteractive() {
                   className={`stay-dot-btn ${i === activeIndex ? "is-active" : ""}`}
                   onClick={() => handleSelect(i)}
                   aria-label={`View photo ${i + 1}`}
+                  aria-pressed={i === activeIndex}
                 />
               ))}
             </div>
           </div>
 
           {/* Interactive Thumbnail Strip */}
-          <div className="stay-hero-thumb-row" role="tablist">
+          <div className="stay-hero-thumb-row" role="group" aria-label="Choose a photo">
             {HERO_SLIDES.map((slide, idx) => (
               <button
                 key={slide.src}
                 type="button"
-                role="tab"
-                aria-selected={idx === activeIndex}
+                aria-pressed={idx === activeIndex}
                 className={`stay-thumb-item ${idx === activeIndex ? "is-active" : ""}`}
                 onClick={() => handleSelect(idx)}
               >

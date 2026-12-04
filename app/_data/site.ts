@@ -25,8 +25,8 @@ export const greenVillageHomestay = {
   host: "Gunarathna (Local teacher & highest-reviewed Airbnb guide)",
   rating: "4.97",
   reviewsCount: "20+ years experience",
-  websiteUrl: "https://green-village-six.vercel.app/",
-  stayUrl: "https://green-village-six.vercel.app/stay",
+  websiteUrl: "https://greenvillagehomestay.com/",
+  stayUrl: "https://greenvillagehomestay.com/stay",
   airbnbUrl: "https://www.airbnb.com/rooms/13886001",
   location: "Thalawa, near Anuradhapura, Sri Lanka",
   description:

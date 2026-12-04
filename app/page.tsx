@@ -2,6 +2,7 @@ import Image from "next/image";
 import { HeroPhoto } from "./_components/hero-photo";
 import { GuideHighlights } from "./_components/guide-highlights";
 import { CtaStrip } from "./_components/cta-strip";
+import { ItineraryGuide } from "./_components/itinerary-guide";
 import { reviews } from "./_data/site";
 
 import {
@@ -30,12 +31,12 @@ export default function HomePage() {
 
             <p className="hero-human-lead">
               <span className="hero-desktop-description">
-              Explore Sri Lanka&apos;s sacred first capital with an official
-              local guide. I&apos;ll bring 2,500 years of history, Buddhism,
-              culture, and living traditions to life—at a pace that feels
-              entirely your own.
+                Visit Anuradhapura Ancient City with an official tour guide.
+                Explore sacred stupas, the Bodhi tree, temples, and monasteries
+                while discovering the history, Buddhism, culture, and living
+                traditions of Sri Lanka.
               </span>
-              <span className="hero-mobile-description">Discover Anuradhapura with a local, English-speaking guide. Sacred places, personal stories, your own pace.</span>
+              <span className="hero-mobile-description">Visit Anuradhapura Ancient City with an official guide. Sacred places, Buddhist heritage, and local traditions.</span>
             </p>
 
             <dl
@@ -63,7 +64,7 @@ export default function HomePage() {
               >
                 Plan your private tour
               </a>
-              <a className="hero-text-link" href="#tour-overview">
+              <a className="hero-text-link" href="#sacred-itinerary">
                 See what is included <span>↓</span>
               </a>
             </div>
@@ -188,22 +189,23 @@ export default function HomePage() {
               <span />A Personal Word From Your Guide
             </p>
             <h2>
-              “I will share with you the living soul of our ancient capital.”
+              Discover the sacred city
+              <br />
+              <em>with an official guide.</em>
             </h2>
           </div>
           <div className="welcome-narrative">
             <p className="welcome-lead">
-              When you stand before the towering white dome of Ruwanweliseya or
-              listen to the prayer flags whispering beneath the sacred Bodhi
-              tree, you are witnessing an unbroken tradition that has sustained
-              our people for over twenty-three centuries.
+              Join me on a guided visit to Anuradhapura&apos;s sacred city.
+              The tour includes Sri Maha Bodhi—the oldest planted tree in
+              documented history—Ruwanweliseya and the other sacred stupas,
+              the alms hall, Isurumuniya Temple, Jetavanaramaya Stupa and Museum,
+              the Royal Pleasure Gardens, and Vessagiriya Monastery Complex.
             </p>
             <p>
-              As an official licensed guide born and raised in this heritage
-              landscape, my goal is to connect the archaeology with human
-              stories: the devotion of kings and queens, the genius of ancient
-              hydraulic masters, the philosophy of Theravada Buddhism, and the
-              everyday customs that make Sri Lanka so warm and welcoming.
+              Along the way, I will explain the city&apos;s history and Buddhism,
+              share insights into Sri Lankan culture, and introduce the
+              long-standing customs and traditions you can still see today.
             </p>
           </div>
         </div>
@@ -211,7 +213,7 @@ export default function HomePage() {
         <GuideHighlights items={guideHighlights} />
       </section>
 
-      {/* 4. Detailed 7 Sacred Places Itinerary */}
+      {/* Featured monuments within the wider ancient-city tour. */}
       <section
         id="sacred-itinerary"
         className="section sacred-itinerary-section"
@@ -221,22 +223,23 @@ export default function HomePage() {
             <div>
               <p className="eyebrow eyebrow-light">
                 <span />
-                The Complete Guided Route
+                Your Ancient City Tour
               </p>
               <h2>
-                The 7 Sacred Places
+                Sacred places.
                 <br />
-                <em>Included in Your Day</em>
+                <em>Stories that stay with you.</em>
               </h2>
             </div>
             <p className="itinerary-intro-copy">
-              Every stop on this tour has been chosen to give you a complete,
-              balanced understanding of Anuradhapura—including Ruwanweli Seya,
-              Isurumuniya, Jetavanaramaya, Jaya Sri Maha Bodhi, Abhayagiri
-              Vihara, Thuparamaya, and Lankarama.
+              Explore seven featured sacred landmarks below. Your tour also
+              includes the alms hall, Jetavanaramaya Museum, the Royal Pleasure
+              Gardens, and Vessagiriya Monastery Complex, with explanations of
+              history, Buddhism, culture, and local traditions.
             </p>
           </div>
 
+          <ItineraryGuide stops={sacredPlacesList.map(({ number, name }) => ({ number, name }))}>
           <div className="editorial-places-grid">
             {sacredPlacesList.map((place) => (
               <article
@@ -265,6 +268,7 @@ export default function HomePage() {
               </article>
             ))}
           </div>
+          </ItineraryGuide>
 
           <div className="itinerary-cta-banner">
             <div>

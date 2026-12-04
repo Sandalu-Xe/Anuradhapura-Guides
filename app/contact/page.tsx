@@ -58,8 +58,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               <div>
                 <dt>Email</dt>
                 <dd>
-                  <a href="mailto:hello@anuradhapuraguidance.com">
-                    hello@anuradhapuraguidance.com
+                  <a href="mailto:hmgheenkenda@gmail.com">
+                    hmgheenkenda@gmail.com
                   </a>
                 </dd>
               </div>

@@ -7,7 +7,7 @@
   .hero-desktop-description { display: none; }
   .description-mobile,
   .hero-mobile-description { display: block; }
-  .description-mobile > p { margin: 0; font-size: 15px; line-height: 1.6; }
+  .description-mobile > p { margin: 0; font-size: 1rem; line-height: 1.6; }
   .description-mobile details { margin-top: 8px; }
   .description-mobile summary {
     width: fit-content;
