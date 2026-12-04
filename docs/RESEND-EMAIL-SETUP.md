@@ -53,6 +53,21 @@ Runtime values belong in the Sites environment, not in `.openai/hosting.json`.
 Save and deploy a new Site version after changing them so the new environment
 revision is applied.
 
+For direct Cloudflare Workers deployments, set the secrets on the existing
+`anuradhapura-guides` Worker and deploy with the committed Wrangler config:
+
+```bash
+npx wrangler secret put RESEND_API_KEY --name anuradhapura-guides
+npx wrangler secret put RESEND_FROM_EMAIL --name anuradhapura-guides
+npx wrangler secret put RESEND_TO_EMAIL --name anuradhapura-guides
+npm run deploy
+```
+
+In Cloudflare Workers Builds, leave the build command empty and use
+`npm run deploy` as the deploy command. The Wrangler config runs the required
+Vinext/Vite build before deployment. Do not use Cloudflare's automatic
+OpenNext migration for this repository.
+
 ## 5. Production test
 
 1. Open the deployed `/contact` page.

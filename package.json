@@ -12,7 +12,8 @@
     "build": "next build",
     "build:workers": "vite build",
     "preview:workers": "vite preview --host 127.0.0.1 --port 4173",
-    "deploy:workers": "npm run build:workers && wrangler deploy",
+    "deploy": "wrangler deploy",
+    "deploy:workers": "wrangler deploy",
     "start": "next start",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next"
   },

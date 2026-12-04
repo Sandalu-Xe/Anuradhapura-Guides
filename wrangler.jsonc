@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "anuradhapura-guides",
+  "account_id": "c71399a8266c7aca6b247bf7f86b71e2",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-05-22",
+  "workers_dev": true,
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "dist/client"
+  },
+  "images": {
+    "binding": "IMAGES"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "build": {
+    "command": "npm run build:workers"
+  }
+}
