@@ -30,6 +30,24 @@ export function SiteFooter() {
       <div className="shell footer-bottom">
         <span>© 2026 Anuradhapura Guidance</span>
         <span>Private heritage journeys · Sri Lanka</span>
+        <div className="footer-developer-credit">
+          <span>Developed by</span>
+          <a
+            className="footer-developer-logo"
+            href="https://www.facebook.com/share/1ChbmVignv/?mibextid=wwXIfr"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Xlogica on Facebook (opens in a new tab)"
+          >
+            <Image
+              src="/xlogica-logo.png"
+              alt="Xlogica"
+              width={2058}
+              height={1920}
+              sizes="90px"
+            />
+          </a>
+        </div>
       </div>
     </footer>
   );

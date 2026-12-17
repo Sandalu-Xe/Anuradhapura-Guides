@@ -530,12 +530,45 @@ h2 em {
 }
 .footer-bottom {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 20px;
   padding-block: 24px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.35);
-  font-size: 8px;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.footer-developer-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.footer-developer-logo {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 72px;
+  height: 27px;
+  overflow: hidden;
+  border-radius: 4px;
+  mix-blend-mode: screen;
+  transition: opacity 0.2s ease;
+}
+.footer-developer-logo img {
+  position: absolute;
+  left: -9px;
+  top: -31px;
+  width: 90px;
+  max-width: none;
+  height: auto;
+  filter: grayscale(1) brightness(0.72) contrast(8);
+}
+.footer-developer-logo:hover {
+  opacity: 0.8;
+}
+.footer-developer-logo:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
 }
