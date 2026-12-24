@@ -9,7 +9,6 @@
   border-radius: 32px;
   background: #183126;
   color: white;
-  cursor: zoom-in;
   box-shadow: 0 30px 70px #18251b20;
   max-width: 600px;
   justify-self: end;
@@ -31,9 +30,19 @@
   background: linear-gradient(transparent, #07130ca6);
   pointer-events: none;
 }
-.preview:focus-visible {
+.trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: zoom-in;
+}
+.trigger:focus-visible {
   outline: 3px solid #ef6d3f;
-  outline-offset: 5px;
+  outline-offset: -4px;
 }
 .hint {
   position: absolute;
@@ -70,6 +79,23 @@
     justify-self: center;
     width: min(100%, 520px);
   }
+}
+@media (max-width: 620px) {
+  .preview {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .preview::after {
+    inset: 0;
+    background: linear-gradient(180deg, #09201966, #092019b3);
+  }
+  .trigger { display: none; }
 }
 .dialog {
   position: fixed;

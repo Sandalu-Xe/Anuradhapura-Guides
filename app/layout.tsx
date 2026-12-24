@@ -1,15 +1,11 @@
-import { Inter } from "next/font/google";
 import type { Metadata } from "next";
+import { imageAsset } from "./_components/site-image";
 import { ScrollReveal } from "./_components/scroll-reveal";
 import { SiteFooter } from "./_components/site-footer";
 import { SiteHeader } from "./_components/site-header";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-inter",
-});
+const icon = imageAsset("/anuradhapura-guide-mark.png")?.variants[0].url ?? "/favicon.svg";
 
 export function generateMetadata(): Metadata {
   // Use deployment configuration, never visitor-controlled host headers.
@@ -26,9 +22,8 @@ export function generateMetadata(): Metadata {
     title: { default: title, template: "%s | Anuradhapura Guidance" },
     description,
     icons: {
-      icon: "/anuradhapura-guide-mark.png",
-      shortcut: "/anuradhapura-guide-mark.png",
-      apple: "/anuradhapura-guide-mark.png",
+      icon,
+      apple: icon,
     },
     openGraph: {
       title,
@@ -57,8 +52,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className={inter.className}>
+    <html lang="en">
+      <body>
         <ScrollReveal />
         <SiteHeader />
         {children}

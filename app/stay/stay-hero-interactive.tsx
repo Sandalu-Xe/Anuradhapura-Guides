@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SiteImage as Image } from "@/app/_components/site-image";
 import { useState } from "react";
 import { ResponsiveDescription } from "../_components/responsive-description";
 import { greenVillageHomestay } from "../_data/site";
@@ -44,8 +44,8 @@ export function StayHeroInteractive() {
 
           <div className="stay-hero-summary">
             <ResponsiveDescription
-              shortText="A peaceful stay with your local guide. Air-conditioned rooms, home-cooked meals, and the sacred city close by."
-              text="When visiting Anuradhapura, stay directly at our peaceful family homestay in Thalawa. Hosted by licensed guide and English teacher Gunarathna, you'll enjoy comfortable air-conditioned rooms, delicious home-cooked meals, and unhurried sacred city journeys."
+              shortText="Stay with your local guide in Thalawa. Enjoy air-conditioned rooms and home-cooked meals."
+              text="Stay with Gunarathna, a licensed guide and English teacher. Enjoy air-conditioned rooms and home-cooked meals. Anuradhapura’s sacred city is a short drive away."
             />
           </div>
 
@@ -94,22 +94,17 @@ export function StayHeroInteractive() {
         {/* Right Column: Interactive Animated Photo Showcase */}
         <div className="stay-hero-visual-col" role="region" aria-label="Green Village photos" aria-roledescription="carousel">
           <div className="stay-hero-main-frame">
-            {HERO_SLIDES.map((slide, index) => (
-              <div
-                key={slide.src}
-                className={`stay-hero-slide ${index === activeIndex ? "is-active" : ""}`}
-                aria-hidden={index !== activeIndex}
-              >
-                <Image
-                  src={slide.src}
-                  alt={slide.alt}
-                  fill
-                  priority={index === 0}
-                  sizes="(max-width: 860px) calc(100vw - 32px), (max-width: 1050px) calc(100vw - 48px), 620px"
-                  className="stay-hero-img"
-                />
-              </div>
-            ))}
+            <div className="stay-hero-slide is-active">
+              <Image
+                src={activeSlide.src}
+                alt={activeSlide.alt}
+                fill
+                loading="eager"
+                fetchPriority={activeIndex === 0 ? "high" : "auto"}
+                sizes="(max-width: 860px) calc(100vw - 32px), (max-width: 1050px) calc(100vw - 48px), 620px"
+                className="stay-hero-img"
+              />
+            </div>
 
             {/* Slide Context Pill Overlay */}
             <div className="stay-slide-info-pill" aria-live="polite" aria-atomic="true">

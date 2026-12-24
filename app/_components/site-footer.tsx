@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SiteImage as Image } from "@/app/_components/site-image";
 import { FooterQuickMenu } from "./footer-quick-menu";
 
 export function SiteFooter() {

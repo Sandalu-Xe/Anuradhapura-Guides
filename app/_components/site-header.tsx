@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-html-link-for-pages -- Native anchors avoid a vinext RSC prefetch runtime failure. */
 
-import Image from "next/image";
+import { SiteImage as Image } from "@/app/_components/site-image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { navigation } from "../_data/site";
@@ -74,7 +74,7 @@ export function SiteHeader() {
               alt=""
               width={58}
               height={58}
-              priority
+              loading="eager"
             />
             <span>
               <strong>Anuradhapura</strong>

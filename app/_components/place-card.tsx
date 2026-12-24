@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SiteImage as Image } from "@/app/_components/site-image";
 import type { Place } from "../_data/site";
 import { ResponsiveDescription } from "./responsive-description";
 

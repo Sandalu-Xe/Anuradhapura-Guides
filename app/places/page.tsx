@@ -17,7 +17,7 @@ export default function PlacesPage() {
         eyebrow="The landscape of a kingdom"
         title="Nine places."
         italic="Thousands of stories."
-        copy="From sacred ancient stupas and rock temples to the birthplace of Buddhism and wild forest villu lakes."
+        copy="Explore sacred stupas, rock temples, and forest lakes. Stupas are Buddhist monuments used for worship."
         image="/places/jetavanaramaya.jpg"
         imageAlt="Jetavanaramaya stupa in Anuradhapura"
       />
@@ -26,8 +26,8 @@ export default function PlacesPage() {
           <div className="listing-intro">
             <p>01 — 09</p>
             <p>
-              Choose the places that speak to you. We will arrange the best
-              sequence around light, heat, rituals, and travel time.
+              Choose the places you want to visit. We&apos;ll plan the route
+              around weather, worship times, and travel time.
             </p>
           </div>
           <div className="places-grid">

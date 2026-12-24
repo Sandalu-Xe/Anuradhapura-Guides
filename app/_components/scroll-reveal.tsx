@@ -3,23 +3,6 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-const staggerGroups = [
-  "guide-highlights-grid",
-  "reviews-editorial-grid",
-  "experience-collage-grid",
-  "destination-overview-grid",
-  "editorial-places-grid",
-  "places-grid",
-  "stay-grid",
-  "stay-why-grid",
-  "stay-room-grid",
-  "stay-photo-mosaic",
-  "stay-reviews-grid",
-  "page-directory-grid",
-  "package-result-grid",
-  "reviews-grid",
-];
-
 export function ScrollReveal() {
   const pathname = usePathname();
 
@@ -40,7 +23,6 @@ export function ScrollReveal() {
 
     const targetSelectors = [
       ".section-heading",
-      ".tour-overview-heading",
       ".welcome-grid",
       ".itinerary-header",
       ".section-head-simple",
@@ -86,36 +68,14 @@ export function ScrollReveal() {
     const elements = Array.from(document.querySelectorAll<HTMLElement>(selector))
       .filter((element) => !element.parentElement?.closest(selector));
 
-    elements.forEach((el) => {
-      if (!el.classList.contains("reveal-item")) {
-        el.classList.add("reveal-item");
-      }
-
-      // Auto-assign stagger delay for sibling cards within grids
-      const parentGrid = el.parentElement;
-      if (
-        parentGrid &&
-        staggerGroups.some((className) =>
-          parentGrid.classList.contains(className),
-        )
-      ) {
-        const siblingIndex = Array.from(parentGrid.children).indexOf(el);
-        if (siblingIndex > 0) {
-          el.style.setProperty(
-            "--reveal-stagger",
-            `${Math.min(siblingIndex * 0.07, 0.21)}s`,
-          );
-        }
-      }
-    });
-
-    // IntersectionObserver to reveal elements on scroll
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-revealed");
             observer.unobserve(entry.target);
+          } else {
+            entry.target.classList.add("reveal-item");
           }
         });
       },
@@ -125,55 +85,13 @@ export function ScrollReveal() {
       },
     );
 
-    elements.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        el.classList.add("is-revealed");
-      }
-      observer.observe(el);
-    });
-
-    // Avoid double animation inside revealed cards, and keep the hero immediate.
-    const images = new Set<HTMLImageElement>();
-    const imageObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-image-visible");
-          imageObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0 });
-    const registerImages = () => {
-      images.forEach((image) => {
-        if (!image.isConnected) {
-          imageObserver.unobserve(image);
-          images.delete(image);
-        }
-      });
-      document.querySelectorAll<HTMLImageElement>("main img").forEach((image) => {
-        if (images.has(image) || image.closest("dialog, .home-hero, .reveal-item")) return;
-        images.add(image);
-        image.classList.add("mobile-image-reveal");
-        const rect = image.getBoundingClientRect();
-        image.classList.toggle("is-image-visible", rect.top < window.innerHeight && rect.bottom > 0);
-        imageObserver.observe(image);
-      });
-    };
-    registerImages();
-    const imageChanges = new MutationObserver(registerImages);
-    const main = document.querySelector("main");
-    if (main) imageChanges.observe(main, { childList: true, subtree: true });
+    elements.forEach((element) => observer.observe(element));
 
     return () => {
-      imageObserver.disconnect();
-      imageChanges.disconnect();
-      images.forEach((image) => image.classList.remove("mobile-image-reveal", "is-image-visible"));
       observer.disconnect();
       motionPreference.removeEventListener("change", syncMotionPreference);
       elements.forEach((el) => {
         el.classList.remove("reveal-item", "is-revealed");
-        el.style.removeProperty("--reveal-y");
-        el.style.removeProperty("--reveal-stagger");
       });
       document.documentElement.classList.remove("js-ready");
     };

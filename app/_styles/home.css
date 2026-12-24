@@ -257,6 +257,8 @@
 }
 .destination-overview-card {
   position: relative;
+  display: block;
+  container-type: inline-size;
   min-height: 590px;
   overflow: hidden;
   border-radius: 18px;
@@ -276,20 +278,24 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(
-    0deg,
-    rgba(5, 18, 11, 0.96) 0%,
-    rgba(5, 18, 11, 0.7) 42%,
-    rgba(5, 18, 11, 0.06) 78%
-  );
-  transition: background 0.5s ease;
+  background: linear-gradient(0deg, #09180ef2, transparent 48%);
 }
 .destination-card-content {
   min-height: 590px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding: 28px;
+}
+.destination-card-name {
+  font-size: clamp(18px, 9cqi, 38px);
+  font-weight: 760;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.destination-overview-card:focus-visible {
+  outline: 3px solid var(--gold-dark);
+  outline-offset: 4px;
 }
 .destination-card-topline {
   display: flex;
@@ -365,14 +371,6 @@
 .destination-overview-card:hover > img {
   transform: scale(1.055);
   filter: saturate(1.08);
-}
-.destination-overview-card:hover .destination-card-shade {
-  background: linear-gradient(
-    0deg,
-    rgba(5, 18, 11, 0.97) 0%,
-    rgba(5, 18, 11, 0.62) 45%,
-    rgba(5, 18, 11, 0.02) 80%
-  );
 }
 .destination-overview-card:hover .destination-card-body > a span {
   transform: translate(4px, -4px);

@@ -28,15 +28,15 @@ The smoke tests require the running development server on port 3001. Override it
 
 - `app/page.tsx` — homepage composition.
 - `app/places/`, `stay/`, `packages/`, `contact/`, `reviews/` — route components and route-local interactions.
-- `app/_components/` — shared header, footer, photo dialog, page hero, and animation behavior.
+- `app/_components/` — shared layout, page heroes, responsive images, and photo cards.
 - `app/_data/site.ts` — shared navigation, places, homestay information, and reviews.
 - `app/_data/home.ts` — homepage editorial content.
 - `app/_data/packages.ts` — active package catalogue and destination filters.
 - `app/_data/stay-gallery.ts` — homestay gallery images and captions.
-- `app/booking-form.tsx` — validated enquiry form that prepares an email draft; no automatic sending.
+- `app/booking-form.tsx` and `app/api/enquiries/route.ts` — validated enquiry form and server-side Resend delivery.
 - `app/globals.css` — ordered stylesheet entry point.
 - `app/_styles/` — shared foundations, route styles, buttons, and responsive styles.
-- `public/` — existing photographs and brand assets.
+- `public/` — source photographs and brand assets. The build generates content-hashed WebP variants under `public/media/optimized/` and an image manifest for `SiteImage`.
 - `tests/` — HTTP route smoke tests.
 
 ## Styling conventions
@@ -49,6 +49,4 @@ Edit package content in `app/_data/packages.ts`, place information in `app/_data
 
 ## Hosting compatibility
 
-Local scripts run Next.js. The repository also retains its existing Sites/Cloudflare adapter (`vite.config.ts`, `worker/`, `.openai/hosting.json`), optional database scaffolding, and ChatGPT authentication helpers. These are hosting integration boundaries, not part of the public-page runtime. Do not delete them or change the hosting manifest without deliberately migrating the deployment setup.
-
-This refactor does not deploy or change hosting configuration.
+Local development runs Next.js. The Cloudflare build uses Vinext and serves the pre-sized images directly from Workers Static Assets. Run `npm run build:workers` to prepare the bundle, `npm run preview:workers` to test it locally, and `npm run deploy` to build and publish it with an authenticated Wrangler session. The deploy command preserves existing runtime variables.

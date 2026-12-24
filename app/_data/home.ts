@@ -79,50 +79,27 @@ export const sacredPlacesList = [
   },
 ];
 
+export const journeyPhotos = [
+  { src: "/places/sri-maha-bodhi.jpg", alt: "Jaya Sri Maha Bodhi sacred tree", theme: "sacred", caption: "Living heritage", desktopWidth: "32vw" },
+  { src: "/places/mihintale.jpg", alt: "Mihintale sacred hill", theme: "mihintale", caption: "Sacred horizons", desktopWidth: "38vw" },
+  { src: "/places/wilpattu.jpg", alt: "Forest track in Wilpattu National Park", theme: "wild", caption: "Untamed north", desktopWidth: "25vw" },
+];
+
 export const destinationOverview = [
   {
-    number: "01",
-    eyebrow: "Ancient place",
     title: "Anuradhapura",
     image: "/places/ruwanweliseya.jpg",
-    alt: "Ruwanweliseya stupa in the Ancient City of Anuradhapura",
     href: "#sacred-itinerary",
-    action: "Explore the Ancient City",
-    copy: "Visit the sacred city with an official guide: the Bodhi tree, ancient stupas, temples, royal gardens, and monasteries, brought to life through history and local traditions.",
-    highlights: [
-      "Ruwanweliseya",
-      "Isurumuniya",
-      "Sri Maha Bodhi",
-      "Abhayagiri Vihara",
-      "Thuparamaya",
-      "Lankarama",
-    ],
   },
   {
-    number: "02",
-    eyebrow: "Sacred mountain",
     title: "Mihintale",
     image: "/places/mihintale.jpg",
-    alt: "Mihintale mountain landscape near Anuradhapura",
     href: "/places/mihintale",
-    action: "Discover Mihintale",
-    copy: "Climb the ancient monastic mountain where Buddhism first took root in Sri Lanka, with beautiful views across the northern plains.",
-    highlights: ["Ancient stairway", "Monastic ruins", "Panoramic views"],
   },
   {
-    number: "03",
-    eyebrow: "Wild northwest",
     title: "Wilpattu",
     image: "/places/wilpattu.jpg",
-    alt: "Wild landscape in Wilpattu National Park",
     href: "/places/wilpattu",
-    action: "Explore Wilpattu",
-    copy: "Trade stone monuments for forest tracks, natural lakes, and the quiet thrill of a private safari in Sri Lanka's largest national park.",
-    highlights: [
-      "Private safari",
-      "Leopards & wildlife",
-      "Natural forest lakes",
-    ],
   },
 ];
 

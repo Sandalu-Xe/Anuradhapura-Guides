@@ -17,10 +17,6 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
     <main className="contact-page">
       <section className="contact-intro">
         <div className="shell">
-          <p className="eyebrow eyebrow-light">
-            <span />
-            Start planning
-          </p>
           <h1>
             Your dates.
             <br />
@@ -29,8 +25,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             <em>Your journey.</em>
           </h1>
           <p>
-            Tell us the essentials. We&apos;ll reply with a clear plan, the
-            right pace, and a transparent quote.
+            Send your dates and interests. We&apos;ll reply with a suggested
+            route and price.
           </p>
           <div className="contact-promises">
             <span>Private and flexible</span>

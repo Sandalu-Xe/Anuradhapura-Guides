@@ -90,6 +90,39 @@ test("enquiry endpoint validates input before attempting email delivery", async 
   });
 });
 
+test("enquiry endpoint caps streamed request bodies", async () => {
+  const body = new ReadableStream({
+    start(controller) {
+      const encoder = new TextEncoder();
+      controller.enqueue(encoder.encode(" ".repeat(9000)));
+      controller.enqueue(encoder.encode(" ".repeat(9000)));
+      controller.close();
+    },
+  });
+  const response = await fetch(new URL("/api/enquiries", baseUrl), {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body,
+    duplex: "half",
+    signal: AbortSignal.timeout(10000),
+  });
+  assert.equal(response.status, 413);
+});
+
+test("home serves responsive static images and defers the full-size dialog photo", async () => {
+  const response = await fetch(new URL("/", baseUrl), { signal: AbortSignal.timeout(10000) });
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+  const html = await response.text();
+  assert.doesNotMatch(html, /\/_next\/image\?|Full view of Ruwanweli Maha Seya/);
+  const heroPath = html.match(/\/media\/optimized\/ruwanweliseya-480-[a-f0-9]+\.webp/)?.[0];
+  assert.ok(heroPath, "expected a responsive WebP hero variant");
+  const image = await fetch(new URL(heroPath, baseUrl), { signal: AbortSignal.timeout(10000) });
+  assert.equal(image.status, 200);
+  assert.match(image.headers.get("cache-control") ?? "", /immutable/);
+  assert.ok((await image.arrayBuffer()).byteLength < 25000);
+});
+
 for (const route of ["/", "/packages"]) {
   test(`${route} includes the official ancient-city tour details`, async () => {
     const response = await fetch(new URL(route, baseUrl), {

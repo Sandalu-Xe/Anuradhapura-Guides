@@ -14,19 +14,14 @@ export default function PackagesPage() {
       <section className="package-app-hero">
         <div className="shell package-app-hero-grid">
           <div>
-            <p className="eyebrow eyebrow-light">
-              <span />
-              Build your northern journey
-            </p>
             <h1>
               Find a package
               <br />
               <em>for every place.</em>
             </h1>
             <p>
-              Browse focused ancient city tours, sacred hill pilgrimages, and
-              Wilpattu wildlife safaris. Every tour is private and guided by an
-              official local expert.
+              Choose an ancient city tour, a visit to Mihintale, or a Wilpattu
+              safari. Each tour is private and led by an official local guide.
             </p>
           </div>
           <div

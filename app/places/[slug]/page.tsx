@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- Native anchors avoid a vinext RSC prefetch runtime failure. */
 import type { Metadata } from "next";
-import Image from "next/image";
+import { SiteImage as Image } from "@/app/_components/site-image";
 import { notFound } from "next/navigation";
 import { CtaStrip } from "../../_components/cta-strip";
 import { getPlace, places } from "../../_data/site";
@@ -57,7 +57,8 @@ export default async function PlaceDetailPage({ params }: PlacePageProps) {
               width={1200}
               height={800}
               sizes="(max-width: 860px) 100vw, 52vw"
-              priority
+              loading="eager"
+              fetchPriority="high"
             />
           </div>
         </div>

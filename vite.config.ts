@@ -13,7 +13,6 @@ const localBindingConfig = {
   compatibility_flags: ["nodejs_compat"],
   workers_dev: true,
   assets: { binding: "ASSETS" },
-  images: { binding: "IMAGES" },
 };
 
 export default defineConfig(async () => {

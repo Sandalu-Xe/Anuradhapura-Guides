@@ -36,6 +36,8 @@ yarn-error.log*
 .vercel
 
 /dist/
+/public/media/optimized/
+/app/_data/images.generated.json
 /.wrangler/
 /outputs/
 /work/

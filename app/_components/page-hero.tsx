@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SiteImage as Image } from "@/app/_components/site-image";
 
 type PageHeroProps = {
   eyebrow: string;
@@ -38,7 +38,8 @@ export function PageHero({
             alt={imageAlt}
             fill
             sizes="(max-width: 860px) 100vw, 50vw"
-            priority
+            loading="eager"
+            fetchPriority="high"
           />
           <div className="page-hero-shade" />
           <div className="page-hero-index" aria-hidden="true">

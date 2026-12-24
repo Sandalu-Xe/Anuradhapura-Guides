@@ -1,14 +1,16 @@
-import Image from "next/image";
+import { SiteImage as Image } from "@/app/_components/site-image";
 import { HeroPhoto } from "./_components/hero-photo";
 import { GuideHighlights } from "./_components/guide-highlights";
 import { CtaStrip } from "./_components/cta-strip";
 import { ItineraryGuide } from "./_components/itinerary-guide";
+import { PhotoCard } from "./_components/photo-card";
 import { reviews } from "./_data/site";
 
 import {
   sacredPlacesList,
   destinationOverview,
   guideHighlights,
+  journeyPhotos,
   pageDirectory,
 } from "./_data/home";
 
@@ -19,24 +21,14 @@ export default function HomePage() {
       <section className="home-hero premium-home-hero">
         <div className="shell home-hero-content premium-hero-grid">
           <div className="hero-story-col">
-            <p className="eyebrow premium-hero-eyebrow">
-              <span />
-              Private tours · Anuradhapura
-            </p>
-
             <h1>
               Ancient stories. <br />
               <em>Beautifully guided.</em>
             </h1>
 
             <p className="hero-human-lead">
-              <span className="hero-desktop-description">
-                Visit Anuradhapura Ancient City with an official tour guide.
-                Explore sacred stupas, the Bodhi tree, temples, and monasteries
-                while discovering the history, Buddhism, culture, and living
-                traditions of Sri Lanka.
-              </span>
-              <span className="hero-mobile-description">Visit Anuradhapura Ancient City with an official guide. Sacred places, Buddhist heritage, and local traditions.</span>
+              Explore Anuradhapura with an official tour guide. Visit sacred
+              stupas, the Bodhi tree, and ancient monasteries.
             </p>
 
             <dl
@@ -85,98 +77,40 @@ export default function HomePage() {
         aria-label="Anuradhapura journey preview"
       >
         <div className="shell experience-collage-grid">
-          <figure className="experience-collage-card collage-sacred">
-            <Image
-              src="/places/sri-maha-bodhi.jpg"
-              alt="Jaya Sri Maha Bodhi sacred tree"
-              fill
-              sizes="(max-width: 720px) 88vw, 32vw"
-            />
-            <figcaption>
-              <span>01</span>Living heritage
-            </figcaption>
-          </figure>
-          <figure className="experience-collage-card collage-mihintale">
-            <Image
-              src="/places/mihintale.jpg"
-              alt="The ancient mountain of Mihintale"
-              fill
-              sizes="(max-width: 720px) 88vw, 38vw"
-            />
-            <figcaption>
-              <span>02</span>Sacred horizons
-            </figcaption>
-          </figure>
-          <figure className="experience-collage-card collage-wild">
-            <Image
-              src="/places/wilpattu.jpg"
-              alt="Wild landscape in Wilpattu National Park"
-              fill
-              sizes="(max-width: 720px) 88vw, 25vw"
-            />
-            <figcaption>
-              <span>03</span>Untamed north
-            </figcaption>
-          </figure>
+          {journeyPhotos.map(({ src, alt, theme, caption, desktopWidth }, index) => (
+            <PhotoCard
+              key={src}
+              src={src}
+              alt={alt}
+              className={`experience-collage-card collage-${theme}`}
+              sizes={`(max-width: 620px) 33vw, (max-width: 890px) 88vw, ${desktopWidth}`}
+            >
+              <span>{String(index + 1).padStart(2, "0")}</span>{caption}
+            </PhotoCard>
+          ))}
         </div>
       </section>
 
       {/* 2. Three distinct destination experiences */}
-      <section id="tour-overview" className="tour-overview-section">
-        <div className="shell tour-overview-heading">
-          <div>
-            <p className="eyebrow">
-              <span />
-              Choose your experience
-            </p>
-            <h2>
-              Three remarkable sides
-              <br />
-              <em>of the ancient north.</em>
-            </h2>
-          </div>
-          <div className="tour-overview-intro">
-            <p>
-              Begin with Anuradhapura&apos;s sacred city, climb the holy
-              mountain of Mihintale, or follow the forest tracks of Wilpattu.
-            </p>
-            <a href="/packages">View tour packages</a>
-          </div>
-        </div>
-
+      <section id="tour-overview" className="tour-overview-section" aria-label="Destinations">
         <div className="shell destination-overview-grid">
           {destinationOverview.map((destination) => (
-            <article
+            <a
               className="destination-overview-card"
-              key={destination.number}
+              href={destination.href}
+              key={destination.href}
             >
               <Image
                 src={destination.image}
-                alt={destination.alt}
+                alt=""
                 fill
                 sizes="(max-width: 860px) 100vw, 33vw"
               />
               <div className="destination-card-shade" />
               <div className="destination-card-content">
-                <div className="destination-card-topline">
-                  <span>{destination.number}</span>
-                  <small>{destination.eyebrow}</small>
-                </div>
-                <div className="destination-card-body">
-                  <h3>{destination.title}</h3>
-                  <p>{destination.copy}</p>
-                  <div
-                    className="destination-highlights"
-                    aria-label={`${destination.title} highlights`}
-                  >
-                    {destination.highlights.map((highlight) => (
-                      <span key={highlight}>{highlight}</span>
-                    ))}
-                  </div>
-                  <a href={destination.href}>{destination.action}</a>
-                </div>
+                <span className="destination-card-name">{destination.title}</span>
               </div>
-            </article>
+            </a>
           ))}
         </div>
       </section>
@@ -196,16 +130,16 @@ export default function HomePage() {
           </div>
           <div className="welcome-narrative">
             <p className="welcome-lead">
-              Join me on a guided visit to Anuradhapura&apos;s sacred city.
-              The tour includes Sri Maha Bodhi—the oldest planted tree in
-              documented history—Ruwanweliseya and the other sacred stupas,
-              the alms hall, Isurumuniya Temple, Jetavanaramaya Stupa and Museum,
-              the Royal Pleasure Gardens, and Vessagiriya Monastery Complex.
+              Join me in Anuradhapura&apos;s sacred city. See Sri Maha Bodhi,
+              the oldest documented planted tree, and Ruwanweliseya Stupa.
             </p>
             <p>
-              Along the way, I will explain the city&apos;s history and Buddhism,
-              share insights into Sri Lankan culture, and introduce the
-              long-standing customs and traditions you can still see today.
+              Visit the alms hall, Isurumuniya Temple, Jetavanaramaya Stupa and
+              Museum, the Royal Pleasure Gardens, and Vessagiriya Monastery Complex.
+            </p>
+            <p>
+              Learn about Buddhism, Sri Lankan culture, and traditions still
+              practised today.
             </p>
           </div>
         </div>
@@ -221,10 +155,6 @@ export default function HomePage() {
         <div className="shell">
           <div className="itinerary-header">
             <div>
-              <p className="eyebrow eyebrow-light">
-                <span />
-                Your Ancient City Tour
-              </p>
               <h2>
                 Sacred places.
                 <br />
@@ -232,10 +162,8 @@ export default function HomePage() {
               </h2>
             </div>
             <p className="itinerary-intro-copy">
-              Explore seven featured sacred landmarks below. Your tour also
-              includes the alms hall, Jetavanaramaya Museum, the Royal Pleasure
-              Gardens, and Vessagiriya Monastery Complex, with explanations of
-              history, Buddhism, culture, and local traditions.
+              Explore seven sacred landmarks. Each stop includes a short story
+              from your guide.
             </p>
           </div>
 

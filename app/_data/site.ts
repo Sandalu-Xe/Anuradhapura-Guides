@@ -50,14 +50,14 @@ export const places: Place[] = [
     time: "45–60 min",
     era: "2nd century BCE (King Dutugemunu)",
     intro:
-      "One of the most sacred stupas in Sri Lanka, built by King Dutugemunu in the 2nd century BCE. It's a massive white dagoba (stupa) with an elephant wall around its base, believed to enshrine relics of the Buddha.",
+      "King Dutugemunu built this white stupa in the 2nd century BCE. It is believed to hold relics of the Buddha.",
     detail:
-      "Built by King Dutugemunu, Ruwanweliseya enshrines the largest collection of Buddha relics on the island. Surrounded by an iconic outer wall sculpted with 344 life-sized elephants standing shoulder to shoulder, it remains the spiritual center of ancient Anuradhapura.",
+      "Ruwanweliseya is a centre of worship in Anuradhapura. A wall of 344 life-sized elephant sculptures surrounds the stupa.",
     highlight:
       "Walking the paved terrace barefoot as the great white dome rises above the elephant wall.",
     tips: [
       "Visit near sunrise or evening",
-      "Circumambulate clockwise around the terrace",
+      "Walk clockwise around the stupa",
       "Wear white or modest temple attire",
     ],
   },
@@ -69,13 +69,13 @@ export const places: Place[] = [
     time: "45 min",
     era: "Planted 288 BCE (Sanghamitta Theri)",
     intro:
-      "A sacred fig tree grown from a cutting of the original Bodhi tree in Bodh Gaya, India, under which the Buddha attained enlightenment. Planted in 288 BCE, it's considered the oldest documented tree in the world with a known planting date.",
+      "This sacred fig grew from a cutting of the Bodhi tree in India. It was planted here in 288 BCE.",
     detail:
-      "Brought to Sri Lanka by Sanghamitta Theri, this revered tree has been guarded and tended unbroken for over 2,300 years. Enclosed on high tiered platforms with gilded railings, it forms a deeply moving atmosphere of flower offerings, chanting, and incense.",
+      "Sanghamitta Theri brought the cutting to Sri Lanka. People have cared for the tree for over 2,300 years. Visitors still bring flowers and incense for worship.",
     highlight:
       "The gentle morning puja and the rustle of sacred leaves beneath golden railings.",
     tips: [
-      "Arrive early for the morning puja",
+      "Arrive early for morning prayers (puja)",
       "Remove headwear and footwear",
       "Keep voices low near worshippers",
     ],
@@ -88,9 +88,9 @@ export const places: Place[] = [
     time: "45–60 min",
     era: "3rd century CE (King Mahasena)",
     intro:
-      "Once one of the tallest structures in the ancient world, this massive brick stupa was built by King Mahasena in the 3rd century CE. It's one of the largest brick structures on Earth.",
+      "King Mahasena built this brick stupa in the 3rd century CE. It was once one of the tallest structures in the world.",
     detail:
-      "Containing over 90 million baked clay bricks, Jetavanaramaya was once the third tallest monument in the ancient world after the Pyramids of Giza. It anchored a vast monastic university housing thousands of monks, with extensive ruins and an on-site museum.",
+      "The stupa contains over 90 million clay bricks. Thousands of monks once lived and studied here. Explore the ruins and the museum on site.",
     highlight:
       "Standing at the base and taking in the immense engineering feat of 90+ million ancient bricks.",
     tips: [
@@ -107,9 +107,9 @@ export const places: Place[] = [
     time: "45–60 min",
     era: "3rd century BCE (King Devanampiya Tissa)",
     intro:
-      "A rock temple carved into granite, famous for its stone carvings, especially the 'Isurumuniya Lovers' carving. It was built during the reign of King Devanampiya Tissa in the 3rd century BCE, near a small pond and rock formations.",
+      "This granite temple dates to the 3rd century BCE. It is best known for the Isurumuniya Lovers carving.",
     detail:
-      "Built on granite cliffs beside Tissa Wewa reservoir, Isurumuniya houses iconic 5th-century Gupta-style stone carvings including the celebrated 'Isurumuniya Lovers' (Prince Saliya and Asokamala), elephant reliefs splashing by the lotus pond, and the Royal Family relief.",
+      "The temple stands beside Tissa Wewa reservoir. Look for carvings of the Lovers, elephants by the lotus pond, and the royal family.",
     highlight:
       "The famous 'Isurumuniya Lovers' carving and the breezy view from the top of the rock over Tissa Wewa.",
     tips: [
@@ -126,9 +126,9 @@ export const places: Place[] = [
     time: "60 min",
     era: "1st century BCE (King Valagamba)",
     intro:
-      "A vast monastic complex and stupa, once the center of a major Buddhist sect. It includes ruins of monasteries, bathing ponds (like the famous twin ponds, Kuttam Pokuna), and a moonstone carving considered one of the finest in the country.",
+      "Abhayagiri was a major Buddhist monastery. Its grounds include a stupa, twin bathing ponds, and a carved moonstone.",
     detail:
-      "Abhayagiri was an international monastic university that once housed 5,000 monks from across Asia. Its sprawling park contains the colossal Abhayagiri Stupa, the exquisitely carved Sandakada Pahana (moonstone), the Samadhi Buddha, and the engineered stone bathing pools of Kuttam Pokuna.",
+      "About 5,000 monks from across Asia once studied here. See the Samadhi Buddha statue and the Kuttam Pokuna bathing pools. A moonstone is a carved stone at the foot of a stairway.",
     highlight:
       "The intricate moonstone carving and the serene reflection of trees in the twin ponds of Kuttam Pokuna.",
     tips: [
@@ -145,9 +145,9 @@ export const places: Place[] = [
     time: "30–45 min",
     era: "3rd century BCE (King Devanampiya Tissa)",
     intro:
-      "Believed to be the first stupa built in Sri Lanka, enshrining the collarbone relic of the Buddha, dating back to the 3rd century BCE.",
+      "Thuparamaya is believed to be Sri Lanka’s first stupa. It dates to the 3rd century BCE and is said to hold a relic of the Buddha.",
     detail:
-      "Constructed soon after the arrival of Mahinda Thera, Thuparamaya is the oldest historical stupa on the island. It is framed by graceful concentric circles of slender, carved granite pillars that once supported a wooden dome known as a Vatadage.",
+      "The stupa was built after the arrival of Mahinda Thera. Rings of granite pillars once supported a vatadage, a circular shelter over the stupa.",
     highlight:
       "The concentric rings of slender stone pillars encircling the white bell-shaped stupa.",
     tips: [
@@ -164,9 +164,9 @@ export const places: Place[] = [
     time: "30–40 min",
     era: "1st century BCE (King Valagamba)",
     intro:
-      "A smaller stupa with rows of stone pillars surrounding it, believed to have once supported a roof structure (vatadage).",
+      "Lankarama is a small stupa near Abhayagiri. Stone pillars surround the white dome.",
     detail:
-      "Built by King Valagamba in a secluded setting near Abhayagiri, Lankarama features a raised circular courtyard with elegant concentric stone pillars that held a protective circular roof structure over the stupa in ancient times.",
+      "King Valagamba built Lankarama. The pillars once held a vatadage, a circular shelter that covered the stupa.",
     highlight:
       "The circular symmetry of ancient carved stone monoliths standing on an elevated granite platform.",
     tips: [
@@ -183,9 +183,9 @@ export const places: Place[] = [
     time: "2–3 hrs",
     era: "3rd century BCE (Monk Mahinda & King Devanampiya Tissa)",
     intro:
-      "Considered the birthplace of Buddhism in Sri Lanka — this is where, in 247 BCE, the monk Mahinda (son of Indian emperor Ashoka) is said to have met King Devanampiya Tissa and introduced Buddhism to the island. It's a sacred hilltop complex reached by a long flight of ancient stone steps.",
+      "Mihintale is considered the birthplace of Buddhism in Sri Lanka. Follow ancient stone steps to the temples on the hilltop.",
     detail:
-      "Features Ambasthala Dagoba (the small stupa marking where Mahinda and the King met), Mahaseya Dagoba (the largest stupa on the hill enshrining a hair relic of the Buddha), Aradhana Gala ('Meditation Rock' with sweeping sunset views), and Kaludiya Pokuna (a tranquil ancient rock-carved pond and monastery ruins at the base of the hill).",
+      "Tradition says the monk Mahinda met King Devanampiya Tissa here in 247 BCE. See the Ambasthala and Mahaseya stupas. Climb Aradhana Gala (Meditation Rock) or visit the Kaludiya Pokuna pond below.",
     highlight:
       "Sunset from Aradhana Gala ('Meditation Rock') looking over the northern plains, and the tranquility of Kaludiya Pokuna.",
     tips: [
@@ -203,9 +203,9 @@ export const places: Place[] = [
     time: "8:30 AM to 2:30 PM (6 hrs)",
     era: "Natural Wilderness",
     intro:
-      "Sri Lanka's largest national park, famous for its unique 'villus' — natural sand-rimmed lakes scattered through the dry-zone forest. It's one of the best places in the country to spot leopards in the wild, along with sloth bears, elephants, and abundant birdlife.",
+      "Wilpattu is Sri Lanka’s largest national park. It is known for villus, natural lakes with sandy shores.",
     detail:
-      "Wilpattu adds a wild counterpoint to the sacred city. A private 4x4 safari jeep follows forest tracks between natural villu lakes, with an experienced safari driver reading the landscape to track leopards, sloth bears, elephants, and endemic birds.",
+      "Explore forest tracks and lakes by private safari jeep. Your driver looks for signs of leopards, sloth bears, elephants, and native birds.",
     highlight:
       "The anticipation of approaching a natural sand-rimmed villu lake and spotting wildlife in their undisturbed habitat.",
     tips: [

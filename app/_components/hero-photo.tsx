@@ -1,10 +1,11 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { SiteImage as Image } from "@/app/_components/site-image";
+import { useEffect, useRef, useState } from "react";
 import styles from "./hero-photo.module.css";
 
 export function HeroPhoto() {
+  const [isOpen, setIsOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -29,6 +30,7 @@ export function HeroPhoto() {
   function openPhoto() {
     previousOverflow.current = document.body.style.overflow;
     dialog.current?.showModal();
+    setIsOpen(true);
     closeButton.current?.focus();
     document.body.style.overflow = "hidden";
   }
@@ -44,26 +46,30 @@ export function HeroPhoto() {
 
   return (
     <>
-      <button
-        ref={trigger}
-        className={styles.preview}
-        onClick={openPhoto}
-        aria-label="Enlarge photo of Ruwanweli Maha Seya"
-        aria-haspopup="dialog"
-      >
+      <div className={styles.preview}>
         <Image
           src="/places/ruwanweliseya.jpg"
           alt="Ruwanweli Maha Seya in Anuradhapura"
           width={1600}
           height={800}
-          sizes="(max-width: 860px) 100vw, 55vw"
+          sizes="(max-width: 620px) 100vw, (max-width: 970px) 520px, 600px"
           loading="eager"
+          fetchPriority="high"
         />
-        <span className={styles.hint}>View full image</span>
-        <span className={styles.caption}>
-          Ruwanweli Maha Seya <small>Anuradhapura · Sri Lanka</small>
-        </span>
-      </button>
+        <button
+          type="button"
+          ref={trigger}
+          className={styles.trigger}
+          onClick={openPhoto}
+          aria-label="Enlarge photo of Ruwanweli Maha Seya"
+          aria-haspopup="dialog"
+        >
+          <span className={styles.hint}>View full image</span>
+          <span className={styles.caption}>
+            Ruwanweli Maha Seya <small>Anuradhapura · Sri Lanka</small>
+          </span>
+        </button>
+      </div>
       <dialog
         ref={dialog}
         className={styles.dialog}
@@ -73,6 +79,7 @@ export function HeroPhoto() {
           closePhoto();
         }}
         onClose={() => {
+          setIsOpen(false);
           document.body.style.overflow = previousOverflow.current;
           trigger.current?.focus({ preventScroll: true });
         }}
@@ -92,13 +99,16 @@ export function HeroPhoto() {
           >
             ×
           </button>
-          <Image
-            src="/places/ruwanweliseya.jpg"
-            alt="Full view of Ruwanweli Maha Seya, Anuradhapura, Sri Lanka"
-            width={1600}
-            height={800}
-            sizes="95vw"
-          />
+          {isOpen && (
+            <Image
+              src="/places/ruwanweliseya.jpg"
+              alt="Full view of Ruwanweli Maha Seya, Anuradhapura, Sri Lanka"
+              width={1600}
+              height={800}
+              sizes="95vw"
+              loading="eager"
+            />
+          )}
           <p>Ruwanweli Maha Seya · Anuradhapura, Sri Lanka</p>
         </div>
       </dialog>

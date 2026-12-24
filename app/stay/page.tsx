@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { SiteImage as Image } from "@/app/_components/site-image";
 import { CtaStrip } from "../_components/cta-strip";
+import { PhotoCard } from "../_components/photo-card";
 import { greenVillageHomestay } from "../_data/site";
+import { stayPhotos } from "../_data/stay-gallery";
 import { StayHeroInteractive } from "./stay-hero-interactive";
 
 export const metadata: Metadata = {
@@ -249,53 +251,18 @@ export default function StayPage() {
           </div>
 
           <div className="stay-photo-mosaic">
-            <div className="stay-photo-card stay-photo-card-large">
-              <Image
-                src="/green-village/homestay-garden.avif"
-                alt="Green Village guesthouse and garden"
-                fill
-                sizes="(max-width: 860px) 100vw, 45vw"
-              />
-              <span className="stay-photo-caption">
-                Guesthouse &amp; Tropical Garden
-              </span>
-            </div>
-            <div className="stay-photo-card">
-              <Image
-                src="/green-village/homestay-veranda.avif"
-                alt="Garden veranda with seating"
-                fill
-                sizes="(max-width: 860px) 50vw, 25vw"
-              />
-              <span className="stay-photo-caption">Quiet Veranda</span>
-            </div>
-            <div className="stay-photo-card">
-              <Image
-                src="/green-village/family-guests-table.avif"
-                alt="Dining with guests"
-                fill
-                sizes="(max-width: 860px) 50vw, 25vw"
-              />
-              <span className="stay-photo-caption">Home-Cooked Dinners</span>
-            </div>
-            <div className="stay-photo-card">
-              <Image
-                src="/green-village/river-nature.avif"
-                alt="Lush green nature and river near homestay"
-                fill
-                sizes="(max-width: 860px) 50vw, 25vw"
-              />
-              <span className="stay-photo-caption">Village Nature</span>
-            </div>
-            <div className="stay-photo-card">
-              <Image
-                src="/green-village/gunarathna-guide.avif"
-                alt="Gunarathna guiding travellers at Anuradhapura stupa"
-                fill
-                sizes="(max-width: 860px) 50vw, 25vw"
-              />
-              <span className="stay-photo-caption">Private Guided Tours</span>
-            </div>
+            {stayPhotos.map(({ src, alt, caption, featured }) => (
+              <PhotoCard
+                key={src}
+                src={src}
+                alt={alt}
+                className={featured ? "stay-photo-card stay-photo-card-large" : "stay-photo-card"}
+                captionClassName="stay-photo-caption"
+                sizes={featured ? "(max-width: 860px) 100vw, 45vw" : "(max-width: 860px) 50vw, 25vw"}
+              >
+                {caption}
+              </PhotoCard>
+            ))}
           </div>
         </div>
       </section>

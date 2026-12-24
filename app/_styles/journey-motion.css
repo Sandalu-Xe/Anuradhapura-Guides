@@ -33,8 +33,6 @@
   transition-duration: 350ms;
   transition-delay: 0s;
 }
-.js-ready main img.mobile-image-reveal { transition-duration: 350ms; translate: 0 8px; }
-.js-ready main img.mobile-image-reveal.is-image-visible { translate: none; }
 .editorial-place-card:hover { transform: none; box-shadow: none; }
 .editorial-place-card:hover .place-image-frame img { transform: none; }
 .destination-overview-card > img,
@@ -53,7 +51,6 @@
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .js-ready main img.mobile-image-reveal { translate: none; opacity: 1; }
   .destination-overview-card > img,
   .page-directory-card img,
   .button:active,

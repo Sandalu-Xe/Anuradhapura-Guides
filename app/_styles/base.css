@@ -1,4 +1,5 @@
 :root {
+  --font-inter: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --ink: #1c2a22;
   --deep: #183126;
   --forest: #234638;

@@ -422,7 +422,7 @@
 .welcome-narrative .welcome-lead {
   color: rgba(255, 255, 255, 0.92);
   font-family: var(--font-inter), sans-serif;
-  font-size: 20px;
+  font-size: 17px;
   font-style: normal;
 }
 .guide-highlights-grid {
@@ -678,7 +678,8 @@
     opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.js-ready .reveal-item.is-revealed {
+.js-ready .reveal-item.is-revealed,
+.js-ready .reveal-item:focus-within {
   opacity: 1;
   transform: translate3d(0, 0, 0) rotate(0deg);
 }

@@ -16,7 +16,7 @@ export default function ReviewsPage() {
         eyebrow="Traveller stories"
         title="The part of Sri Lanka"
         italic="they kept talking about."
-        copy="The best feedback is not about how much we fitted in. It is about the moments people had time to understand."
+        copy="Read what travellers remember most about their guided visits."
         image="/places/samadhi-buddha.jpg"
         imageAlt="Samadhi Buddha sculpture in Anuradhapura"
       />
@@ -29,8 +29,7 @@ export default function ReviewsPage() {
               <small>Review section preview</small>
             </div>
             <p>
-              Kind words from curious travellers, families, and couples who
-              wanted to see the cultural north with more context and less rush.
+              Travellers share what they learned and enjoyed on their tours.
             </p>
           </div>
           <div className="reviews-grid">

@@ -107,9 +107,33 @@ function jsonResponse(body: Record<string, unknown>, status: number) {
   });
 }
 
+async function readEnquiryBody(request: Request) {
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  let bytes = 0;
+  let body = "";
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) return body + decoder.decode();
+
+      bytes += value.byteLength;
+      if (bytes > MAX_BODY_BYTES) {
+        await reader.cancel();
+        return null;
+      }
+      body += decoder.decode(value, { stream: true });
+    }
+  } finally {
+    reader.releaseLock();
+  }
+}
+
 export async function POST(request: Request) {
   const contentType = request.headers.get("content-type") ?? "";
-  if (!contentType.toLowerCase().startsWith("application/json")) {
+  if (contentType.split(";", 1)[0].trim().toLowerCase() !== "application/json") {
     return jsonResponse({ ok: false, message: "Please submit the enquiry form again." }, 415);
   }
 
@@ -120,7 +144,11 @@ export async function POST(request: Request) {
 
   let input: unknown;
   try {
-    input = await request.json();
+    const body = await readEnquiryBody(request);
+    if (body === null) {
+      return jsonResponse({ ok: false, message: "The enquiry is too large." }, 413);
+    }
+    input = JSON.parse(body);
   } catch {
     return jsonResponse({ ok: false, message: "Please submit the enquiry form again." }, 400);
   }
@@ -176,7 +204,7 @@ export async function POST(request: Request) {
       <table style="width:100%;border-collapse:collapse">
         <tbody>
           <tr><td style="padding:8px 0;color:#68736c">Name</td><td style="padding:8px 0"><strong>${escapeHtml(enquiry.name)}</strong></td></tr>
-          <tr><td style="padding:8px 0;color:#68736c">Email</td><td style="padding:8px 0"><a href="mailto:${escapeHtml(enquiry.email)}">${escapeHtml(enquiry.email)}</a></td></tr>
+          <tr><td style="padding:8px 0;color:#68736c">Email</td><td style="padding:8px 0">${escapeHtml(enquiry.email)}</td></tr>
           <tr><td style="padding:8px 0;color:#68736c">Country</td><td style="padding:8px 0">${escapeHtml(enquiry.country)}</td></tr>
           <tr><td style="padding:8px 0;color:#68736c">Preferred date</td><td style="padding:8px 0">${escapeHtml(enquiry.date)}</td></tr>
           <tr><td style="padding:8px 0;color:#68736c">Travellers</td><td style="padding:8px 0">${escapeHtml(enquiry.travellers)}</td></tr>
@@ -192,6 +220,8 @@ export async function POST(request: Request) {
   try {
     resendResponse = await fetch(RESEND_ENDPOINT, {
       method: "POST",
+      redirect: "error",
+      signal: AbortSignal.timeout(8_000),
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
